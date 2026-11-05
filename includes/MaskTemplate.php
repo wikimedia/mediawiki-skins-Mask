@@ -22,6 +22,43 @@ use MediaWiki\Title\Title;
 class MaskTemplate extends BaseTemplate {
 
 	/**
+	 * Backwards compatibility method to get personal tools the "classic way" that doesn't trigger
+	 * deprecation warnings (T422975).
+	 *
+	 * @return array
+	 */
+	private function getPersonalToolsClassic() {
+		$cNav = $this->get( 'content_navigation' );
+		$personalTools = array_merge(
+			$cNav['user-interface-preferences'],
+			$cNav['user-page'],
+			$cNav['notifications'],
+			$cNav['user-menu']
+		);
+
+		return $this->getSkin()->getPersonalToolsForMakeListItem( $personalTools );
+	}
+
+	/**
+	 * Backwards compatibility method to get content actions the "classic way" that doesn't trigger
+	 * deprecation warnings (T423303).
+	 *
+	 * @return array
+	 */
+	private function getContentActionsClassic() {
+		$cNav = $this->get( 'content_navigation' );
+		$contentActions = [];
+		$menus = $this->getSkin()->getOptions()['menus'];
+		$contentActionMenus = array_diff( $menus, [
+			'user-menu', 'notifications', 'user-interface-preferences', 'user-page'
+		] );
+		foreach ( $contentActionMenus as $key ) {
+			$contentActions = array_merge( $contentActions, $cNav[$key] );
+		}
+		return $contentActions;
+	}
+
+	/**
 	 * Template filter callback for Mask skin.
 	 * Takes an associative array of data set from a SkinTemplate-based
 	 * class, and a wrapper for MediaWiki's localization database, and
@@ -110,7 +147,7 @@ class MaskTemplate extends BaseTemplate {
 					<div class="pBody">
 						<ul<?php $this->html( 'userlangattributes' ) ?>>
 							<?php
-							foreach ( $this->getPersonalTools() as $key => $item ) {
+							foreach ( $this->getPersonalToolsClassic() as $key => $item ) {
 								echo $this->makeListItem( $key, $item );
 							}
 							?>
@@ -281,7 +318,7 @@ class MaskTemplate extends BaseTemplate {
 			<div class="pBody">
 				<ul>
 				<?php
-					foreach ( $this->data['content_actions'] as $key => $tab ) {
+					foreach ( $this->getContentActionsClassic() as $key => $tab ) {
 						echo '
 					' . $this->makeListItem( $key, $tab );
 					}
