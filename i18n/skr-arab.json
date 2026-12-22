@@ -1,10 +1,15 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"mask-desc": "Mask کھل Compendium of Fragments کیتے",
+	"mask-whatlinkshere": "روابط",
 	"mask-refresh": "تازہ کرو",
+	"mask-jump-to-navigation": "نیویگیشن تے ونڄو",
+	"mask-jump-to-search": "ڳول تے ونڄو",
 	"mask-menu-left-label": "منصوبہ",
 	"mask-menu-right-label": "نیوی ڳیشݨ",
 	"mask-index": "فہرست"
