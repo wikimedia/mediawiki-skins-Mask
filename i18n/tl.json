@@ -1,10 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
+			"Jojit fb",
 			"Leeheonjin"
 		]
 	},
-	"mask-whatlinkshere": "Mga kawing",
+	"mask-whatlinkshere": "Mga link",
 	"mask-refresh": "Muling sariwain",
 	"mask-menu-left-label": "Proyekto",
 	"mask-menu-right-label": "Paglilibot (nabigasyon)",
